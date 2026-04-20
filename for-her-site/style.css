@@ -1,0 +1,251 @@
+:root {
+  --bg: #f6c87d;
+  --text: #7b2f8f;
+  --line: #fff8ef;
+  --ink: #612878;
+  --heart: #ff7fa8;
+  --shadow: 0 30px 70px rgba(129, 84, 24, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+}
+
+body {
+  font-family: "Manrope", sans-serif;
+  color: var(--ink);
+}
+
+.page-shell {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(255, 241, 206, 0.7), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(255, 217, 162, 0.64), transparent 30%),
+    radial-gradient(circle at 50% 18%, rgba(255, 243, 224, 0.6), transparent 20%),
+    var(--bg);
+}
+
+.hero-message {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: min(100%, 920px);
+  justify-items: center;
+}
+
+.hero-message {
+  animation: rise 700ms ease-out both;
+}
+
+.floating-hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  color: var(--heart);
+  opacity: 0.72;
+  filter: drop-shadow(0 10px 18px rgba(255, 127, 168, 0.2));
+  animation: floatHeart 7s ease-in-out infinite;
+}
+
+.heart-one {
+  top: 14%;
+  left: 12%;
+}
+
+.heart-two {
+  top: 22%;
+  right: 14%;
+  animation-delay: 1.2s;
+}
+
+.heart-three {
+  bottom: 18%;
+  left: 18%;
+  animation-delay: 2.3s;
+}
+
+.heart-four {
+  bottom: 16%;
+  right: 17%;
+  animation-delay: 0.7s;
+}
+
+.heart-five {
+  top: 42%;
+  left: 7%;
+  animation-delay: 1.8s;
+}
+
+.heart-six {
+  top: 48%;
+  right: 9%;
+  animation-delay: 2.8s;
+}
+
+.love-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 4vw, 40px);
+  margin-top: 2px;
+}
+
+.title-stack {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.sub-note {
+  margin: 0;
+  color: rgba(97, 40, 120, 0.8);
+}
+
+.sub-note {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+  font-style: italic;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(3.6rem, 9vw, 6.7rem);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  text-shadow: 0 0 0 rgba(111, 51, 141, 0);
+  animation:
+    loveEntrance 1200ms cubic-bezier(0.2, 0.8, 0.2, 1) 180ms forwards,
+    lovePulse 2600ms ease-in-out 1500ms infinite;
+}
+
+.side-line {
+  width: 10px;
+  height: clamp(140px, 22vw, 290px);
+  border-radius: 999px;
+  background: var(--line);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.55);
+  animation: lineGlow 2400ms ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loveEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+    text-shadow: 0 0 0 rgba(111, 51, 141, 0);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.02);
+    text-shadow: 0 10px 24px rgba(111, 51, 141, 0.18);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    text-shadow: 0 6px 18px rgba(111, 51, 141, 0.14);
+  }
+}
+
+@keyframes lovePulse {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    text-shadow: 0 6px 18px rgba(111, 51, 141, 0.14);
+  }
+
+  50% {
+    transform: translateY(-2px) scale(1.03);
+    text-shadow: 0 10px 26px rgba(111, 51, 141, 0.22);
+  }
+}
+
+@keyframes floatHeart {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.58;
+  }
+
+  50% {
+    transform: translateY(-18px) scale(1.12);
+    opacity: 0.92;
+  }
+}
+
+@keyframes lineGlow {
+  0%,
+  100% {
+    transform: scaleY(1);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.55);
+  }
+
+  50% {
+    transform: scaleY(1.05);
+    box-shadow: 0 0 22px rgba(255, 255, 255, 0.82);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: 22px 14px;
+  }
+
+  .hero-message {
+    width: 100%;
+  }
+
+  .love-line {
+    gap: 16px;
+    flex-direction: column;
+  }
+
+  .title-stack {
+    gap: 6px;
+  }
+
+  .sub-note {
+    font-size: 1.08rem;
+  }
+
+  .side-line {
+    width: 8px;
+    height: 82px;
+  }
+}
